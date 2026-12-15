@@ -4,11 +4,11 @@ import {products,slugify,type Product} from '../products/data';
 // job it does in that industry; names not in the catalogue are skipped. `enquiry` lists further
 // activities supplied on request, with specification agreed per enquiry. No specs are shown for them.
 export type Use={name:string;role:string};
-export type Industry={name:string;short:string;intro:string;uses:Use[];enquiry?:string[];note?:string;formulations?:boolean};
+export type Industry={name:string;short:string;intro:string;uses:Use[];enquiry?:string[];note?:string};
 
 export const industries:Industry[]=[
  {name:'Animal Feed',short:'Enzymes, probiotics and yeast for poultry, cattle, aqua and swine feed.',
-  intro:'Feed enzymes release nutrients locked in grains and oilseed meals, while probiotics and yeast support gut health. We supply single ingredients to your specification, and our own poultry formulations.',formulations:true,
+  intro:'Feed enzymes release nutrients locked in grains and oilseed meals, while probiotics and yeast support gut health. We supply single ingredients to your specification, or blended to your composition.',
   uses:[{name:'Phytase',role:'Releases phytate-bound phosphorus and minerals, reducing inorganic phosphate in the diet.'},{name:'Protease',role:'Improves protein digestibility from soybean and other meals.'},{name:'Xylanase',role:'Breaks down arabinoxylans in wheat and maize to reduce digesta viscosity.'},{name:'Beta-glucanase',role:'Breaks down β-glucans in barley- and oat-based diets.'},{name:'Beta-mannanase',role:'Breaks down β-mannans in soybean, palm kernel and copra meals.'},{name:'Bacillus subtilis',role:'Spore-forming probiotic that tolerates pelleting and storage.'},{name:'Lactobacillus acidophilus',role:'Lactic acid bacterium for gut-health programmes.'},{name:'Saccharomyces cerevisiae',role:'Live yeast culture for feed and probiotic blends.'}]},
  {name:'Food & Beverage',short:'Enzymes for baking, brewing, juices, dairy and protein processing.',
   intro:'Food enzymes improve yield, texture, clarity and processing speed. Activity, form and food-grade documentation are agreed per enquiry.',
@@ -53,8 +53,8 @@ export const industries:Industry[]=[
 
 export const industrySlug=(i:Industry)=>slugify(i.name);
 export const getIndustry=(slug:string)=>industries.find(i=>industrySlug(i)===slug);
-// Catalogue products used in an industry, in the order listed. Prefers the ingredient over a formulation of the same name.
+// Catalogue products used in an industry, in the order listed.
 export function industryProducts(i:Industry):{product:Product;role:string}[]{
- return i.uses.flatMap(u=>{const product=products.find(p=>p.name===u.name&&p.category!=='Our Formulations');return product?[{product,role:u.role}]:[]});
+ return i.uses.flatMap(u=>{const product=products.find(p=>p.name===u.name);return product?[{product,role:u.role}]:[]});
 }
 export const industriesFor=(name:string)=>industries.filter(i=>i.uses.some(u=>u.name===name));

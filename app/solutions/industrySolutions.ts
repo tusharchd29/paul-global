@@ -5,7 +5,7 @@ import type {Solution} from './data';
 // and pH are worked out in a trial with the buyer, so no finished-product claims or doses
 // are given here. Names must match catalogue products. Human Nutrition and Pharma are left
 // out on purpose: problem → product advice there would read as a health claim.
-const s=(x:Omit<Solution,'areas'|'primary'|'also'>):Solution=>({...x,areas:[],primary:[],also:[]});
+const s=(x:Omit<Solution,'areas'>):Solution=>({...x,areas:[]});
 
 export const industrySolutions:Solution[]=[
  // Food & Beverage

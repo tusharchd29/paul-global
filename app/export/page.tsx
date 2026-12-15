@@ -4,11 +4,9 @@ import Logo from '../components/Logo';
 import EnquiryForm from '../components/EnquiryForm';
 import QualitySection from '../components/QualitySection';
 import {SITE} from '../site';
-import {products,productSlug} from '../products/data';
 
-export const metadata={title:'Export & Distributors | AHWAN LAB',description:'Import enzymes, probiotic strains, yeast cultures and ready poultry formulations from AHWAN LAB, India, for feed, food and industrial use, supplied to your specification with COA, SDS and TDS. Distributor enquiries welcome.'};
+export const metadata={title:'Export & Distributors | AHWAN LAB',description:'Import enzymes, probiotic strains, and yeast cultures from AHWAN LAB, India, for feed, food and industrial use, supplied to your specification with COA, SDS and TDS. Distributor enquiries welcome.'};
 
-const formulations=products.filter(p=>p.category==='Our Formulations');
 const why=[
  ['01','Built to your specification','Activity, CFU count, carrier and form matched to your market, your application and your registration, not a fixed catalogue grade.'],
  ['02','Documents for registration','COA, SDS and TDS for each product, and Certificate of Origin for each shipment, to support your import registration.'],
@@ -20,7 +18,7 @@ const terms=[
  ['Samples','Samples for evaluation and trials, sent by courier before the first order.'],
  ['Quotation','Quantity, lead time and payment terms confirmed with each quotation.'],
 ];
-const offer=['Product range across enzymes, probiotics, yeast and ready formulations','Technical support on dose, application and field trials','Documents for product registration in your country','Private-label packing for your own brand','Territory arrangements discussed with committed partners'];
+const offer=['Product range across enzymes, probiotics and yeast','Technical support on dose, application and field trials','Documents for product registration in your country','Private-label packing for your own brand','Territory arrangements discussed with committed partners'];
 const lookFor=['An established business in feed additives, food ingredients or industrial chemicals','A sales network reaching feed mills, food processors or industrial plants','Ability to handle import registration in your country','Interest in building the range over the long term'];
 const faqs=[
  ['Do you supply buyers outside India?','Yes. We supply importers, distributors and manufacturers outside India. Share your country, products and quantity and we will send a quotation.'],
@@ -30,7 +28,7 @@ const faqs=[
 ];
 
 export default function Export(){return <main className="products-page">
- <header className="products-header"><div className="container"><div className="products-nav"><Link className="logo" href="/" aria-label={SITE.name}><Logo tagline/></Link><nav className="products-links"><Link href="/">Home</Link><Link href="/industries">Industries</Link><Link href="/products">Ingredients</Link><a href="#quality">Quality</a><a href="#distributor">Distributors</a><a href="#contact">Contact</a></nav><div className="nav-actions"><a className="btn btn-gold" href="#contact">Request a Quotation</a><MenuButton/></div></div><div className="products-title"><div className="eyebrow">AHWAN LAB · Export &amp; distributors</div><h1 className="serif">Shipping from Ahmedabad<br/><em>to feed, food and industrial buyers abroad.</em></h1><p>Enzymes, probiotic strains and yeast cultures for feed, food and industrial processes, plus ready formulations for poultry, made to your specification, documented for your registration and packed for export.</p><div className="hero-actions"><a className="btn btn-gold" href="#contact">Request a quotation</a><a className="btn btn-light" href="#distributor">Become a distributor</a></div></div></div></header>
+ <header className="products-header"><div className="container"><div className="products-nav"><Link className="logo" href="/" aria-label={SITE.name}><Logo tagline/></Link><nav className="products-links"><Link href="/">Home</Link><Link href="/industries">Industries</Link><Link href="/products">Ingredients</Link><a href="#quality">Quality</a><a href="#distributor">Distributors</a><a href="#contact">Contact</a></nav><div className="nav-actions"><a className="btn btn-gold" href="#contact">Request a Quotation</a><MenuButton/></div></div><div className="products-title"><div className="eyebrow">AHWAN LAB · Export &amp; distributors</div><h1 className="serif">Shipping from Ahmedabad<br/><em>to feed, food and industrial buyers abroad.</em></h1><p>Enzymes, probiotic strains and yeast cultures for feed, food and industrial processes, made to your specification, documented for your registration and packed for export.</p><div className="hero-actions"><a className="btn btn-gold" href="#contact">Request a quotation</a><a className="btn btn-light" href="#distributor">Become a distributor</a></div></div></div></header>
 
  <section className="section portfolio-tease"><div className="container">
   <div className="section-head"><div><div className="eyebrow">For importers</div><h2 className="serif">Why import<br/><em>from AHWAN LAB.</em></h2></div><p className="muted" style={{maxWidth:470}}>For importers, distributors and manufacturers who need a dependable source of enzymes, probiotics and yeast.</p></div>
@@ -49,10 +47,6 @@ export default function Export(){return <main className="products-page">
   <div className="technical-board"><div className="board-top"><span>AHWAN LAB</span><span>PARTNERS WE LOOK FOR</span></div><div className="tech-steps">{lookFor.map((s,i)=><div className="tech-step" key={s}><span className="tech-step-label">{String(i+1).padStart(2,'0')}</span><h4 className="serif">{s}</h4></div>)}</div></div>
  </div></div></section>
 
- <section className="section dark-section"><div className="container">
-  <div className="section-head"><div><div className="eyebrow">Ready to distribute</div><h2 className="serif">Our own<br/><em>formulations.</em></h2></div><p className="market-copy">Formulations we have developed and use in the industry ourselves: a ready range to launch in your market, or a base for a blend made to your specification.</p></div>
-  <div className="formulation-grid">{formulations.map(p=><Link className="formulation-card" href={`/products/${productSlug(p)}`} key={p.name}>{p.image&&<img src={p.image} alt={`${p.name} drum`} loading="lazy"/>}<div><h3 className="serif">{p.name}</h3><p>{p.tagline}</p></div></Link>)}</div>
- </div></section>
 
  <section className="section faq-section"><div className="container">
   <div className="section-head"><div><div className="eyebrow">Importer questions</div><h2 className="serif">Before you<br/><em>request a quote.</em></h2></div></div>

@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-const REQUESTS=['A specific enzyme','A specific probiotic strain','Yeast culture','Make my own composition','A custom solution for a problem','One of your formulations','Import / distributorship','Other'];
+const REQUESTS=['A specific enzyme','A specific probiotic strain','Yeast culture','Make my own composition','A custom solution for a problem','Import / distributorship','Other'];
 // Links from the Solution Finder carry ?need=&product=&message= so the buyer's problem arrives pre-filled.
 const NEED:Record<string,string>={problem:REQUESTS[4],ingredient:REQUESTS[0],composition:REQUESTS[3],distributor:REQUESTS[6]};
 

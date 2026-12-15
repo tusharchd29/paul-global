@@ -3,15 +3,14 @@ import Link from 'next/link';
 import {createContext,useContext,useEffect,useRef,useState} from 'react';
 import {usePathname} from 'next/navigation';
 import {SITE} from '../site';
-import {products,productSlug} from '../products/data';
+import {categories,categoryMeta,slugify} from '../products/data';
 import {industries,industrySlug} from '../industries/data';
 
 // Site-wide menu: a three-line button in every header opens one slide-in panel listing every page.
 // The provider wraps the whole body so any header (server or client) can place a MenuButton.
 const MenuContext=createContext<{open:boolean;setOpen:(v:boolean)=>void}>({open:false,setOpen:()=>{}});
 
-const PAGES:[string,string][]=[['/','Home'],['/solutions','Solution Finder'],['/industries','Industries'],['/products','Ingredients'],['/#formulations','Our Formulations'],['/#offer','Custom Solutions'],['/export','Export & Distributors'],['/about#quality','Quality'],['/about','About Us'],['/#contact','Contact']];
-const formulations=products.filter(p=>p.category==='Our Formulations');
+const PAGES:[string,string][]=[['/','Home'],['/solutions','Solution Finder'],['/industries','Industries'],['/products','Ingredients'],['/#offer','Custom Solutions'],['/export','Export & Distributors'],['/about#quality','Quality'],['/about','About Us'],['/#contact','Contact']];
 
 export function MenuButton({tabIndex}:{tabIndex?:number}){
  const {open,setOpen}=useContext(MenuContext);
@@ -56,7 +55,7 @@ export default function SiteMenu({children}:{children:React.ReactNode}){
     <nav className="menu-main" aria-label="Main">{PAGES.map(([href,label],i)=><Link key={href} href={href} onClick={close} style={{"--i":i} as React.CSSProperties} aria-current={isCurrent(href)?'page':undefined}>{label}</Link>)}</nav>
     <div className="menu-groups">
      <div><h4>Industries</h4>{industries.map(i=><Link key={i.name} href={`/industries/${industrySlug(i)}`} onClick={close}>{i.name}</Link>)}</div>
-     <div><h4>Our formulations</h4>{formulations.map(p=><Link key={p.name} href={`/products/${productSlug(p)}`} onClick={close}>{p.name}</Link>)}<h4 style={{marginTop:24}}>Get in touch</h4><a href={SITE.phoneHref}>{SITE.phone}</a><a href={SITE.whatsapp()} target="_blank" rel="noopener">WhatsApp</a><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+     <div><h4>Ingredients</h4>{categories.map(c=><Link key={c} href={`/products#${slugify(c)}`} onClick={close}>{categoryMeta[c].label}</Link>)}<h4 style={{marginTop:24}}>Get in touch</h4><a href={SITE.phoneHref}>{SITE.phone}</a><a href={SITE.whatsapp()} target="_blank" rel="noopener">WhatsApp</a><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
     </div>
     <Link className="btn btn-gold menu-cta" href="/#contact" onClick={close}>Share your requirement</Link>
    </div>
