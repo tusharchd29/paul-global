@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
 
   const resend = new Resend(apiKey);
   const fromAddress = process.env.RESEND_FROM_EMAIL || 'AHWAN LAB Website <onboarding@resend.dev>';
-  const toAddress = process.env.RESEND_TO_EMAIL || 'tushatchd29@gmail.com';
+  const toAddress = process.env.RESEND_TO_EMAIL || 'tusharchd29@gmail.com';
 
   const html = `
     <h2>New enquiry from AHWAN LAB website</h2>
